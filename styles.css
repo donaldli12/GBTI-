@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@300;400;700&display=swap');
+
+:root {
+    --forest-green: #1b5e20;
+    --dark-green: #2D5A27;
+    --gold: #FFD54F;
+}
+
+body {
+    font-family: 'Noto Sans SC', sans-serif;
+    color: #333;
+}
+
+h1, h2, h3, .font-serif {
+    font-family: 'Georgia', 'Noto Serif SC', serif;
+}
+
+.text-forest-green { color: var(--forest-green); }
+.bg-forest-green { background-color: var(--forest-green); }
+.text-gold { color: var(--gold); }
+
+.bg-btn-grad {
+    background: linear-gradient(135deg, var(--dark-green) 0%, var(--forest-green) 100%);
+}
+
+.bg-sky-grad {
+    background: linear-gradient(180deg, #e8f5e9 0%, #f1f8e9 60%, #ffffff 100%);
+}
+
+.roadmap-stage {
+    transition: transform 0.3s ease;
+}
+
+#hero-ball {
+    filter: drop-shadow(0 6px 12px rgba(27,94,32,0.1));
+}
+
+.option-btn {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.option-btn:active {
+    transform: scale(0.98);
+}
+
+#radar-chart canvas {
+    filter: drop-shadow(0 4px 12px rgba(27,94,32,0.08));
+}
+
+#res-img-container img {
+    transition: transform 0.5s ease;
+}
+
+#capture-area:hover #res-img-container img {
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    #hero-title { font-size: 4.5rem; }
+    .roadmap-stage { width: 100%; min-width: unset; }
+    #capture-area { border-radius: 1.5rem; }
+}
+
+/* Capture optimization: hide elements during screen grab */
+.canvas-capture .no-capture {
+    display: none !important;
+}

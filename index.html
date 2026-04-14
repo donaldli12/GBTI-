@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GBTI 球场人格测试 - 解锁你的高尔夫 DNA</title>
+    <meta name="description" content="2 分钟完成 20 道心理决策题，发现你是 16 种高尔夫人格中的哪一种。基于运动心理学开发。">
+    <meta property="og:title" content="GBTI - GOLF-BRIGGS TYPE INDICATOR">
+    <meta property="og:image" content="https://gbti.golf/share-cover.jpg">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#f5f9f0] overflow-x-hidden selection:bg-forest-green selection:text-white">
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center p-6 bg-white shadow-2xl overflow-hidden">
+        <div class="absolute top-0 w-full h-1/3 bg-sky-grad opacity-40 -z-10"></div>
+        
+        <div class="relative z-10 text-center max-w-4xl w-full">
+            <div id="hero-ball" class="w-14 h-14 bg-white rounded-full mx-auto mb-10 shadow-lg border border-stone-100 flex items-center justify-center opacity-0">
+                <div class="grid grid-cols-3 gap-1 px-3">
+                    <div class="w-1 h-1 bg-stone-300 rounded-full"></div>
+                    <div class="w-1 h-1 bg-stone-300 rounded-full"></div>
+                    <div class="w-1 h-1 bg-stone-300 rounded-full"></div>
+                    <div class="w-1 h-1 bg-stone-300 rounded-full"></div>
+                    <div class="w-1 h-1 bg-stone-300 rounded-full"></div>
+                    <div class="w-1 h-1 bg-stone-300 rounded-full"></div>
+                </div>
+            </div>
+
+            <h1 class="text-7xl md:text-9xl font-serif text-forest-green mb-2 tracking-[0.1em] font-bold opacity-0 translate-y-10" id="hero-title">GBTI</h1>
+            <p class="text-sm md:text-md text-[#558b2f] font-sans tracking-[0.4em] mb-12 opacity-0 translate-y-10" id="hero-subtitle">GOLF-BRIGGS TYPE INDICATOR</p>
+            
+            <div class="space-y-6 opacity-0" id="hero-cta">
+                <h2 class="text-2xl md:text-4xl font-bold text-stone-800">解锁你的「球场人格 DNA」</h2>
+                <p class="text-stone-500 text-sm md:text-base">通过 20 道深度心理决策题 · 定义你的打球风格 · 优化你的竞技表现</p>
+                
+                <button id="start-btn" class="group relative bg-btn-grad text-white px-16 py-5 rounded-full text-xl font-bold shadow-[0_10px_30px_rgba(45,90,39,0.3)] transition-all duration-300 hover:scale-105 active:scale-95">
+                    <span class="relative z-10">⛳ 开始测试</span>
+                </button>
+                <p class="text-stone-400 text-xs mt-4">⏱ 仅需 2 分钟 · 无需注册</p>
+            </div>
+        </div>
+
+        <div class="mt-20 w-full max-w-5xl px-4 opacity-0" id="roadmap-container">
+            <div class="flex flex-wrap md:flex-nowrap justify-between items-center gap-4 relative">
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-[#c8e6c9] -z-10"></div>
+                <div class="roadmap-stage bg-[#e8f5e9] border border-[#c8e6c9] px-6 py-2 rounded-full text-center min-w-[120px]"><p class="text-[10px] font-bold text-forest-green">阶段一</p><p class="text-xs text-stone-600">注册域名</p></div>
+                <div class="roadmap-stage bg-[#e8f5e9] border border-[#c8e6c9] px-6 py-2 rounded-full text-center min-w-[120px]"><p class="text-[10px] font-bold text-forest-green">阶段二</p><p class="text-xs text-stone-600">技术选型</p></div>
+                <div class="roadmap-stage bg-[#e8f5e9] border border-[#c8e6c9] px-6 py-2 rounded-full text-center min-w-[120px]"><p class="text-[10px] font-bold text-forest-green">阶段三</p><p class="text-xs text-stone-600">核心开发</p></div>
+                <div class="roadmap-stage bg-[#e8f5e9] border border-[#c8e6c9] px-6 py-2 rounded-full text-center min-w-[120px]"><p class="text-[10px] font-bold text-forest-green">阶段四</p><p class="text-xs text-stone-600">部署上线</p></div>
+                <div class="roadmap-stage bg-[#e8f5e9] border border-[#c8e6c9] px-6 py-2 rounded-full text-center min-w-[120px]"><p class="text-[10px] font-bold text-forest-green">阶段五</p><p class="text-xs text-stone-600">SEO 推广</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz-container" class="hidden min-h-screen flex flex-col items-center justify-start py-20 px-6 bg-white relative">
+        <div class="w-full max-w-2xl">
+            <div class="mb-20 relative h-1 bg-stone-100 rounded-full">
+                <div id="progress-fill" class="h-full bg-forest-green rounded-full transition-all duration-700 ease-out" style="width: 0%"></div>
+                <div id="golf-ball-marker" class="absolute top-1/2 -translate-y-1/2 transition-all duration-700 ease-out" style="left: 0%">
+                    <div class="w-8 h-8 -ml-4 bg-white rounded-full shadow-lg border border-stone-200 flex items-center justify-center">
+                        <i data-lucide="circle-dot" class="w-4 h-4 text-stone-300"></i>
+                    </div>
+                </div>
+                <i data-lucide="flag" class="absolute right-0 -top-8 text-forest-green w-6 h-6"></i>
+            </div>
+
+            <div id="question-box" class="space-y-12">
+                <div class="text-center md:text-left">
+                    <span id="q-category" class="inline-block px-3 py-1 bg-[#e8f5e9] text-forest-green text-[10px] font-bold uppercase tracking-widest rounded mb-4">CATEGORY</span>
+                    <h2 id="q-text" class="text-3xl md:text-4xl font-serif text-stone-800 leading-tight"></h2>
+                </div>
+                
+                <div class="grid gap-6">
+                    <button class="option-btn p-8 rounded-3xl border-2 border-stone-50 bg-stone-50 text-left transition-all hover:border-forest-green hover:bg-white hover:shadow-xl" data-value="A">
+                        <div class="flex items-center gap-6">
+                            <div class="w-10 h-10 rounded-xl bg-white border border-stone-200 flex items-center justify-center font-serif">A</div>
+                            <span id="opt-a-text" class="text-stone-700 font-medium text-lg"></span>
+                        </div>
+                    </button>
+                    <button class="option-btn p-8 rounded-3xl border-2 border-stone-50 bg-stone-50 text-left transition-all hover:border-forest-green hover:bg-white hover:shadow-xl" data-value="B">
+                        <div class="flex items-center gap-6">
+                            <div class="w-10 h-10 rounded-xl bg-white border border-stone-200 flex items-center justify-center font-serif">B</div>
+                            <span id="opt-b-text" class="text-stone-700 font-medium text-lg"></span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Result Section -->
+    <section id="result-container" class="hidden min-h-screen bg-[#f8faf5] py-20 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div id="capture-area" class="bg-white rounded-[2rem] shadow-2xl overflow-hidden border border-stone-100 flex flex-col md:flex-row">
+                <!-- Sidebar -->
+                <div class="md:w-[45%] bg-btn-grad p-10 text-white flex flex-col">
+                    <div class="mb-8">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span id="res-code" class="text-gold text-lg font-serif tracking-[0.2em]"></span>
+                            <div class="h-[1px] flex-grow bg-white/20"></div>
+                        </div>
+                        <h2 id="res-title" class="text-4xl font-serif font-black mb-1"></h2>
+                        <p id="res-nickname" class="text-white/60 text-xs tracking-wider uppercase"></p>
+                    </div>
+                    
+                    <div id="res-img-container" class="relative w-full aspect-square rounded-2xl overflow-hidden mb-8 border border-white/10 shadow-inner bg-black/20">
+                        <img id="res-img" src="" alt="Personality" class="w-full h-full object-cover">
+                    </div>
+
+                    <p id="res-desc" class="text-stone-200 leading-relaxed text-sm italic mb-8"></p>
+                    
+                    <div class="p-5 bg-white/5 rounded-2xl border border-white/10 mt-auto">
+                        <p class="text-[9px] uppercase tracking-widest opacity-40 mb-1">人格映射</p>
+                        <p id="res-star" class="font-bold text-lg text-gold"></p>
+                    </div>
+                </div>
+
+                <!-- Right Side Radar & Info -->
+                <div class="md:w-[55%] p-10 flex flex-col items-center justify-center bg-[#fafdf7] relative">
+                    <div class="absolute top-8 right-10 text-right opacity-20">
+                        <p class="font-serif text-3xl font-black text-forest-green">GBTI</p>
+                        <p class="text-[8px] tracking-tighter text-stone-500">GOLF PERSONALITY DNA</p>
+                    </div>
+
+                    <h3 class="text-stone-400 text-[10px] font-bold tracking-[0.3em] uppercase mb-8">Performance Radar</h3>
+                    <div id="radar-chart" class="w-full h-96"></div>
+                    
+                    <div class="mt-8 flex items-center justify-between w-full border-t border-stone-100 pt-8">
+                        <div class="text-left">
+                            <p class="text-forest-green font-black text-sm">扫码解锁 DNA</p>
+                            <p class="text-stone-400 text-[9px] uppercase tracking-widest">gbti.golf · 发现你的打球风格</p>
+                        </div>
+                        <div class="w-16 h-16 bg-white border border-stone-100 p-2 rounded-xl flex items-center justify-center shadow-sm">
+                            <i data-lucide="qr-code" class="text-forest-green w-full h-full"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 flex flex-col md:flex-row items-center justify-center gap-6 no-capture">
+                <button id="restart-btn" class="flex items-center gap-2 px-8 py-4 rounded-full text-stone-400 font-bold hover:text-stone-600 transition-all">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i> 重新测试
+                </button>
+                <button id="share-btn" class="bg-forest-green text-white px-10 py-4 rounded-full font-bold shadow-xl flex items-center gap-3 hover:bg-green-800 transition-all active:scale-95">
+                    <i data-lucide="download" class="w-5 h-5"></i> 保存人格名片
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center bg-[#f5f9f0]">
+        <div class="max-w-xl mx-auto border-t border-[#c8e6c9] pt-8 opacity-60">
+            <p class="text-[10px] text-stone-400 uppercase tracking-widest mb-2">Supported by</p>
+            <p class="text-lg font-bold text-forest-green tracking-widest">flowith.io</p>
+        </div>
+    </footer>
+
+    <script type="module" src="quiz_engine.js"></script>
+</body>
+</html>
